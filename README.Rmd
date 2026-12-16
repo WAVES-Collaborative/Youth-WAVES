@@ -40,6 +40,13 @@ FIGURE showing the "Get Started" page
 | Trost/Chowdhury 2017[@chowdhury2017] Random Forest (school-age wrist classifier) | ✔️ | ✔️ | ❌ |
 | Trost 2014[@trost2014] Regularised Logistic Regression | ✔️ | ✔️ | ❌ |
 | Hildebrand 2014[@hildebrand2014]/2017[@hildebrand2017] | ✔️ | ✔️ | ❌ |
+| Oak[@straczkiewicz2023] (forest; Oak 1.0 and pre-release) | ❌ | ❌ | ✔️ |
+| Small 2024[@small2024] (stepcount v3.17.0[@chan2026]) | ❌ | ❌ | ✔️ |
+| Step Detection Threshold[@ducharme2021] (SDT) | ❌ | ❌ | ✔️ |
+| Verisense (Original)[@gu2017] | ❌ | ❌ | ✔️ |
+| Verisense (Revised)[@maylor2022] | ❌ | ❌ | ✔️ |
+
+The step-count methods are carried over from the WAVES pipeline and were developed in adult samples.
 
 ## TODO
 

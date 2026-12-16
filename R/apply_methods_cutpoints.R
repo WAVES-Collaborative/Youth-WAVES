@@ -19,8 +19,9 @@
 #' * bakrania.enmo.average: Table 5, averages the cutpoints for washing pots
 #' and dusting, as done in \href(https://doi.org/10.1123/jmpb.2024-0051){Matthews et al., 2025}
 #'
-#' * hildebrand: Sedentary threshold cutpoint from Table 3 of Hildebrand et al., 2017,
-#' moderate intensity threshold cutpoint from Table 4 of Hildebrand et al., 2014.
+#' * hildebrand: Children (7-11 y) cutpoints for Youth WAVES. Sedentary threshold
+#' cutpoint from Hildebrand et al., 2017, moderate intensity threshold cutpoint from
+#' Hildebrand et al., 2014 (ActiGraph 35.6 / 201.4 mg; GENEActiv 56.3 / 191.6 mg).
 #'
 #' * mielke: Table 2
 #'
@@ -174,18 +175,21 @@ apply_methods_cutpoints <- function(fpa_basic,
           labels = c("sedentary", "light")
         )}
       ),
+      # Youth WAVES: Hildebrand cutpoints for children (7-11 y), non-dominant wrist.
+      # Sedentary: Hildebrand et al., 2017; moderate (vigorous): Hildebrand et al., 2014.
+      # Adult values (WAVES) were 44.8 / 100.6 (ActiGraph) and 45.8 / 93.2 (GENEActiv).
       intensity_hildebrand = switch(
         brand,
         "actigraph" = {cut(
           ENMO,
-          breaks = c(-Inf, 44.8, 100.6, # 428.8,
+          breaks = c(-Inf, 35.6, 201.4, # 707.0,
                      Inf),
           labels = c("sedentary", "light", # "moderate", "vigorous",
                      "mvpa")
         )},
         "other" = {cut(
           ENMO,
-          breaks = c(-Inf, 45.8, 93.2, # 418.3,
+          breaks = c(-Inf, 56.3, 191.6, # 695.8,
                      Inf),
           labels = c("sedentary", "light", # "moderate", "vigorous",
                      "mvpa")

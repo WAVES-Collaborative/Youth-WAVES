@@ -1,7 +1,10 @@
 # Contributing to Youth-WAVES
 
-This outlines how to propose a change to Youth-WAVES. We follow the
-[rOpenSci development guide](https://devguide.ropensci.org/). For
+This outlines how to propose a change to the Youth-WAVES code and documentation 
+(this repository). It does not cover joining or contributing data to the Young 
+WAVES consortium; for that, please contact the study team. 
+
+We follow the [rOpenSci development guide](https://devguide.ropensci.org/). For
 general advice on contributing to R packages, see also the tidyverse
 [development contributing guide](https://rstd.io/tidy-contrib) and [code
 review principles](https://code-review.tidyverse.org/).
@@ -86,6 +89,10 @@ issue](https://code-review.tidyverse.org/issues/) for more advice.
   <https://style.tidyverse.org/news.html>.
 
 ### Adding a new algorithm
+
+- Before starting, contact the Youth WAVES algorithm lead (currently 
+  Stewart Trost, <s.trost@uq.edu.au>) to discuss whether the algorithm
+  is in scope.
 
 - Open an issue first with the reference publication and a link to the
   original code or model, and confirm that its licence allows

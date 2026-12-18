@@ -12,3 +12,4 @@
 ^vignettes/articles/*_files$
 ^vignettes/\.quarto$
 ^vignettes/*_files$
+^CODE_OF_CONDUCT\.md$

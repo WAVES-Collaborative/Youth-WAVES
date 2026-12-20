@@ -90,7 +90,7 @@ issue](https://code-review.tidyverse.org/issues/) for more advice.
 
 ### Adding a new algorithm
 
-- Before starting, contact the Youth WAVES algorithm lead (currently 
+- Before starting, contact the Young WAVES algorithm lead (currently 
   Stewart Trost, <s.trost@uq.edu.au>) to discuss whether the algorithm
   is in scope.
 

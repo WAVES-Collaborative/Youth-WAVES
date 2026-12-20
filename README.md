@@ -54,6 +54,13 @@ developed in adult samples.
   - Trost 2014 Regularised Logistic Regression
   - Hildebrand 2014/2017 cut-points
 
+## Code of Conduct
+
+Please note that the Youth-WAVES project is released with a
+[Contributor Code of Conduct](CODE_OF_CONDUCT.md). By contributing to this
+project, you agree to abide by its terms. See also the
+[contributing guidelines](.github/CONTRIBUTING.md).
+
 ## References for Methods
 
 <div id="refs" class="references csl-bib-body">

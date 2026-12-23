@@ -5,7 +5,7 @@
 
 Thank you for your collaboration in Youth WAVES, the youth (children and
 adolescents) arm of the Wrist Algorithm Verification and Evaluation
-Study (WAVES). This branch of the repository contains all the code
+Study (WAVES). This repository contains all the code
 needed to run multiple youth-specific wrist algorithms against your raw
 data.
 
@@ -24,11 +24,9 @@ potentially available validation data.
 
 ## Getting Started
 
-Visit the [Github Pages for
-WAVES](https://waves-collaborative.github.io/WAVES/) and click on the
-“Get Started” tab.
-
-FIGURE showing the “Get Started” page
+Visit the [Youth WAVES
+website](https://waves-collaborative.github.io/Youth-WAVES/) and click on
+the “Get started” tab.
 
 ## Methods Implemented
 

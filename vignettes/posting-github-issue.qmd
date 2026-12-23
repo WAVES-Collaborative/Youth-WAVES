@@ -1,7 +1,7 @@
 ---
 title: "Posting GitHub Issue"
 description: |
-  Instructions if there is an error in running WAVES pipelines and .
+  Instructions if there is an error in running the Youth WAVES pipelines.
 vignette: >
   %\VignetteIndexEntry{Posting GitHub Issue}
   %\VignetteEngine{quarto::html}
@@ -13,7 +13,7 @@ knitr:
 editor: source
 ---
 
-After navigating to the Issues tab of WAVES, please use the following naming convention for the title of the issue:
+After navigating to the [Issues tab of Youth-WAVES](https://github.com/WAVES-Collaborative/Youth-WAVES/issues), please use the following naming convention for the title of the issue:
 
 ```         
 [Pipeline] - [Target/Report] - [Quick Description]

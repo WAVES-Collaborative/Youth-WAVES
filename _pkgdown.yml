@@ -1,4 +1,5 @@
-url: https://waves-collaborative.github.io/WAVES/
+url: https://waves-collaborative.github.io/Youth-WAVES/
+title: Youth WAVES
 template:
   bootstrap: 5
   light-switch: true
@@ -31,10 +32,9 @@ articles:
 
 - title: WAVES Project
   desc: >
-    Guiding documents for WAVES project.
+    Guiding documents carried over from the adult WAVES project.
   navbar: Guiding Documents
   contents:
-  - program-of-work
   - authorship-guidelines
   - reference-codebook
 
@@ -47,11 +47,11 @@ articles:
   - posting-github-issue
   - python-methods
 
-- title: Testing
-  desc: >
-    This is a test section. It should not appear in the navigation bar dropdown
-    menu but should appear when clicking More Articles...
+# Built, but not listed on the site: program-of-work is still empty and test is
+# a placeholder.
+- title: internal
   contents:
+  - program-of-work
   - articles/test
 
 # navbar:

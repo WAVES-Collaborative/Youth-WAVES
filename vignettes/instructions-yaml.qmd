@@ -15,7 +15,7 @@ editor: source
 
 # What
 
-WAVES uses a YAML file (`_waves.yml`) to define parameters needed for the main pipeline. For more information on what YAML is, reference `vignette("yaml-2-minute-intro", package = "yaml12")`. It is not a necessary read, but may help with troubleshooting if the pipeline is erroring at `lst_yaml`.
+Youth WAVES uses a YAML file (`_waves.yml`) to define parameters needed for the main pipeline. For more information on what YAML is, reference `vignette("yaml-2-minute-intro", package = "yaml12")`. It is not a necessary read, but may help with troubleshooting if the pipeline is erroring at `lst_yaml`.
 
 # Why
 
@@ -67,7 +67,7 @@ A integer scalar corresponding to the sampling frequency of the wrist activity m
 
 ## metadata_filepath
 
-Filepath to csv file containing metadata for each participant, as described in [Metadata Codebook](articles/reference-codebook.html#metadata)
+Filepath to csv file containing metadata for each participant, as described in [Metadata Codebook](reference-codebook.html#metadata)
 
 ## deidentify
 
@@ -75,13 +75,13 @@ Boolean where depending on the value:
 
 - `TRUE`: Pipeline will create a WAVES-specific ID for each participant listed within the metadata file specified by `metadata_filepath`. Option for sites that require additional anonymizing.
 
-  - Each site will have the "key" that links the participant's study ID's with WAVES-specific ID's, and ***will not*** be shared with the WAVES team.
+  - Each site will have the "key" that links the participant's study ID's with WAVES-specific ID's, and ***will not*** be shared with the Young WAVES team.
   - The key will be located within the "reports" folder.
-  - NOTE: This creation of a csv file that lists the key is a feature is still in progress. However, the merged output shared with the WAVES team does use WAVES-specific ID's if `deidentify` is set to TRUE.
+  - NOTE: This creation of a csv file that lists the key is a feature is still in progress. However, the merged output shared with the Young WAVES team does use WAVES-specific ID's if `deidentify` is set to TRUE.
 
   - As the WAVES-specific ID is generated every time a change to the `_waves.yml` file is made, it is only applied to:
 
-    - merged output that will be shared to the WAVES team
+    - merged output that will be shared to the Young WAVES team
     - summary reports showing which files made it through the pipeline.
 
 - `FALSE`: Provided `study` and `subject` fields from metadata file will be used.
@@ -191,17 +191,17 @@ Sequence of mappings that define the reference measures being used and where the
 
 #### filepath
 
-Filepath that points directly to 3rd-person or 1st-person video-recorded direction observation labels formatted according to Reference Codebook [Direct Observation section](articles/reference-codebook.html$ref-do) in `.csv` format.
+Filepath that points directly to 3rd-person or 1st-person video-recorded direction observation labels formatted according to Reference Codebook [Direct Observation section](reference-codebook.html#ref-do) in `.csv` format.
 
 ### still_image
 
 #### filepath
 
-Filepath that points directly to 1st-person still-image labels formatted according to Reference Codebook [Wearable Camera section](articles/reference-codebook.html$ref-img) in `csv` format.
+Filepath that points directly to 1st-person still-image labels formatted according to Reference Codebook [Wearable Camera section](reference-codebook.html#ref-img) in `csv` format.
 
 ### activpal
 
-See [Thigh-worn activPAL section](articles/reference-codebook.html#ref-ap) for guidance on exporting 1-second epoch files and EventsEx files from PAL Batch.
+See [Thigh-worn activPAL section](reference-codebook.html#ref-ap) for guidance on exporting 1-second epoch files and EventsEx files from PAL Batch.
 
 #### 1secEpochs_directories
 
@@ -211,7 +211,7 @@ One or more directories where 1-second epoch activPAL files are located. The dir
 
 - ***can*** be the same directory as where the EventsEx files are being held
 
-- ***should not*** hold 1-second files exported with settings different than that specified within Reference Codebook [Thigh-worn activPAL section](articles/reference-codebook.html#ref-ap).
+- ***should not*** hold 1-second files exported with settings different than that specified within Reference Codebook [Thigh-worn activPAL section](reference-codebook.html#ref-ap).
 
 #### 1secEpochs_filepaths
 
@@ -225,7 +225,7 @@ One or more directories where 1-second epoch activPAL files are located. The dir
 
 - ***can*** be the same directory as where the 1-second epoch files are being held
 
-- ***should not*** hold EventsEx files exported with settings different than that specified within Reference Codebook [Thigh-worn activPAL section](articles/reference-codebook.html#ref-ap).
+- ***should not*** hold EventsEx files exported with settings different than that specified within Reference Codebook [Thigh-worn activPAL section](reference-codebook.html#ref-ap).
 
 #### events_filepaths
 
@@ -301,7 +301,7 @@ TODO
 
 # Values as an Expression {#expr}
 
-YAML values can have a tag before defining a value, as noted in `vignette("yaml-tags-and-advanced-features", package = "yaml12")` . In WAVES, the `!expr` tag has been defined to evaluate text after the `!expr` tag as an R expression. For example, the following key: value pair
+YAML values can have a tag before defining a value, as noted in `vignette("yaml-tags-and-advanced-features", package = "yaml12")` . In Youth WAVES, the `!expr` tag has been defined to evaluate text after the `!expr` tag as an R expression. For example, the following key: value pair
 
 `my_number: !expr 6 * 7`
 
@@ -311,7 +311,7 @@ is equivalent to the following code in R
 
 For any keys that have the word `filepaths`, it is recommended to use the `!expr` tag along with an R expression to easily define all filepaths instead of manually typing out every single filepath. This will typically be done using the `list.files()` function.
 
-For example, if I wanted to list files that only had the `.csv.gz` extension within the WAVES repository, then the following would work in the YAML file:
+For example, if I wanted to list files that only had the `.csv.gz` extension within the Youth-WAVES repository, then the following would work in the YAML file:
 
 ```         
 filepaths: !expr list.files(path = "data/0_CONFIG/RAW", pattern = "$\\.csv\\.gz", full.names = TRUE)

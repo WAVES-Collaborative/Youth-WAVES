@@ -1,13 +1,13 @@
 ---
-title: "Introduction to WAVES"
+title: "Introduction to Youth WAVES"
 knitr:
   opts_chunk:
     collapse: true
     comment: '#>'
 description: |
-  Instructions for setting up WAVES.
+  Instructions for setting up Youth WAVES.
 vignette: >
-  %\VignetteIndexEntry{Introduction to WAVES}
+  %\VignetteIndexEntry{Introduction to Youth WAVES}
   %\VignetteEncoding{UTF-8}
   %\VignetteEngine{quarto::html}
 editor: source
@@ -81,17 +81,17 @@ For the following steps, administrator access should not be needed.
 
     ![](images/rstudio_version_control2.png)
 
-8.  Go to the WAVES github page, Click on the green "Code" button, and click the "Copy to Clipboard" button.
+8.  Go to the [Youth-WAVES GitHub page](https://github.com/WAVES-Collaborative/Youth-WAVES), click on the green "Code" button, and click the "Copy to Clipboard" button.
 
     ![](images/github_link.png)
 
-9.  Go back to the RStudio New Project pop-up and paste the WAVES Github link in the Repository URL section. The "Project directory name" will automatically appear as WAVES.
+9.  Go back to the RStudio New Project pop-up and paste the Youth-WAVES GitHub link (`https://github.com/WAVES-Collaborative/Youth-WAVES.git`) in the Repository URL section. The "Project directory name" will automatically appear as Youth-WAVES. The screenshots are from the adult WAVES pipeline, so they show WAVES instead of Youth-WAVES.
 
     ![](images/rstudio_version_control3.png)
 
-10. Choose location of WAVES repository in the "Create project as subdirectory of" section.
+10. Choose location of Youth-WAVES repository in the "Create project as subdirectory of" section.
 
-    a.  The location of the WAVES repository can generally be downloaded anywhere on your system. However, it is ***HIGHLY*** recommended to:
+    a.  The location of the Youth-WAVES repository can generally be downloaded anywhere on your system. However, it is ***HIGHLY*** recommended to:
         i.  Download the repository on a mapped network drive or on the actual computer system itself, ***NOT*** on the cloud such as OneDrive.
         ii. Not save it directly under a directory with the following names: `bash`, `data`, `logs`, `media`, `models`, `quarto`, `R`, `renv` or `reports.`
         iii. Keep it on the same drive where the raw accelerometer data is located.

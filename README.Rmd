@@ -17,7 +17,7 @@ knitr::opts_chunk$set(
 
 # Youth WAVES
 
-Thank you for your collaboration in Youth WAVES, the youth (children and adolescents) arm of the Wrist Algorithm Verification and Evaluation Study (WAVES). This branch of the repository contains all the code needed to run multiple youth-specific wrist algorithms against your raw data.
+Thank you for your collaboration in Youth WAVES, the youth (children and adolescents) arm of the Wrist Algorithm Verification and Evaluation Study (WAVES). This repository contains all the code needed to run multiple youth-specific wrist algorithms against your raw data.
 
 ## Proposed Flow Diagram
 
@@ -29,9 +29,7 @@ The proposed flow diagram outlines the process for how the validation data and d
 
 ## Getting Started
 
-Visit the [Github Pages for WAVES](https://waves-collaborative.github.io/WAVES/) and click on the "Get Started" tab.
-
-FIGURE showing the "Get Started" page
+Visit the [Youth WAVES website](https://waves-collaborative.github.io/Youth-WAVES/) and click on the "Get started" tab.
 
 ## Methods Implemented
 

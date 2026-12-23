@@ -15,7 +15,7 @@ editor: source
 
 # Previous Step
 
-Before continuing, please ensure you have set up your computer according to [Preliminary Setup](WAVES.html$preliminary-setup).
+Before continuing, please ensure you have set up your computer according to [Preliminary Setup](WAVES.html#preliminary-setup).
 
 # Configuration Pipeline
 
@@ -23,11 +23,11 @@ Before continuing, please ensure you have set up your computer according to [Pre
 
 <!-- 1.  If you are continuing straight from BLANK, then go to Step 2. -->
 
-1.  If you are continuing straight from `vignette("WAVES#preliminary-setup")`, then go to Step 2.
+1.  If you are continuing straight from [Preliminary Setup](WAVES.html#preliminary-setup), then go to Step 2.
 
-    a.  If not, Open your FIle Explorer application and navigate to where you downloaded the WAVES repository.
+    a.  If not, Open your FIle Explorer application and navigate to where you downloaded the Youth-WAVES repository.
 
-    b.  In the WAVES repository, open the "WAVES.RProj" file. This will automatically open the RStudio IDE.
+    b.  In the Youth-WAVES repository, open the "WAVES.Rproj" file. This will automatically open the RStudio IDE.
 
 2.  Click anywhere within the **Console** pane. The blinking cursor should now appear in the **Console** pane.
 
@@ -37,7 +37,7 @@ Before continuing, please ensure you have set up your computer according to [Pre
 
     ![](images/renv_restore_proceed.png)
 
-    a.  This will download all the R software packages needed for the WAVES repository. It will take a while.
+    a.  This will download all the R software packages needed for the Youth-WAVES repository. It will take a while.
 
 ## \_targets_config.R
 
@@ -53,8 +53,8 @@ Before continuing, please ensure you have set up your computer according to [Pre
 
     1.  `RETICULATE_MINICONDA_PATH`: The path to an existing conda installation or where you want a new minconda distribution to be installed.
         1.  If this is changed, please ensure there are no spaces within the file path
-        2.  **NOTE**: that if the WAVES directory is located under another directory with the names `bash`, `data`, `logs`, `media`, `models`, `quarto`, `R`, `renv` or `reports`, the config pipeline will install miniconda underneath the corresponding folder *in the WAVES directory*.
-            1.  For example, if the WAVES directory was installed under "/data/martinez/", then miniconda will be installed in "/data/martinez/WAVES/data/martinez/r-miniconda"
+        2.  **NOTE**: that if the Youth-WAVES directory is located under another directory with the names `bash`, `data`, `logs`, `media`, `models`, `quarto`, `R`, `renv` or `reports`, the config pipeline will install miniconda underneath the corresponding folder *in the Youth-WAVES directory*.
+            1.  For example, if the Youth-WAVES directory was installed under "/data/martinez/", then miniconda will be installed in "/data/martinez/Youth-WAVES/data/martinez/r-miniconda"
     2.  `n_workers`: The default is 2 workers, meaning 2 processes of the pipeline will run in parallel of each other.
         1.  `n_workers` should always be at least 2!
         2.  If your operating system has more RAM and cores available, feel free to increase the number of workers, with the max being one less than the number of cores available of your system (`future::availableCores() - 1`). In testing, each worker typically requires 2-3GB of memory.
@@ -73,7 +73,7 @@ Before continuing, please ensure you have set up your computer according to [Pre
 
     1.  Downloading and installing non-R software
 
-    2.  Running the code against "configuration" data included within the WAVES repository to ensure code is running properly
+    2.  Running the code against "configuration" data included within the Youth-WAVES repository to ensure code is running properly
 
     3.  This will take awhile! On a potato computer, it took 15-24 hours!
 
@@ -89,7 +89,7 @@ Before continuing, please ensure you have set up your computer according to [Pre
 
     At least `miniconda_summary_file` should be completed, allowing you to move on to step 11.
 
-11. A "summary_miniconda_config.html" will have been created under the "reports" folder of the main WAVES repository. Open the .html file and check:
+11. A "summary_miniconda_config.html" will have been created under the "reports" folder of the main Youth-WAVES repository. Open the .html file and check:
 
     1.  The Miniconda configuration is good, where status is not "Unsuccessful installation".
 
@@ -99,11 +99,11 @@ Before continuing, please ensure you have set up your computer according to [Pre
 
     3.  If any red appears, please open a Github issue and attach the .pdf of "summary_miniconda_config" or screenshots of which methods/installations are red.
 
-12. If the config pipeline errored, please post on issue on Github following the convention set forth under Posting an Issue on GitHub TODO article.
+12. If the config pipeline errored, please post an issue on GitHub following the convention set out in [Posting GitHub Issue](posting-github-issue.html).
 
-13. If the pipeline successfully completed, a "summary_pipeline_config.html" file will have been created under the "reports" folder of the main WAVES repository. Open the file and follow the directions stated within the report.
+13. If the pipeline successfully completed, a "summary_pipeline_config.html" file will have been created under the "reports" folder of the main Youth-WAVES repository. Open the file and follow the directions stated within the report.
 
-14. If the "summary_pipeline_config.html" indicates no errors, then the WAVES code is working properly on your computer! Woo.
+14. If the "summary_pipeline_config.html" indicates no errors, then the Youth WAVES code is working properly on your computer! Woo.
 
 15. If the "summary_pipeline_config" report is red for any reason, please post the issue with the title as "Config - Summary Report - \[Quick Description\]" with the .pdf or screenshots attached to the issue.
 
@@ -113,7 +113,7 @@ From step 14, if there are no errors, you are ready to run the main pipeline. Se
 
 # Notes
 
-- Even if a pipeline finishes successfully, you may see in the console "There were XX warnings (use warnings() to see them)". This is normal if working on an R version that is not 4.6.1., as the messages will be warnings that the packages are meant to work on the latest R version. As long as the R version being used is R 4.4 or beyond, everything should still work. We have not tested the WAVES repository on R versions below 4.4.
+- Even if a pipeline finishes successfully, you may see in the console "There were XX warnings (use warnings() to see them)". This is normal if working on an R version that is not 4.6.1., as the messages will be warnings that the packages are meant to work on the latest R version. As long as the R version being used is R 4.4 or beyond, everything should still work. We have not tested the Youth-WAVES repository on R versions below 4.4.
 
 - If working on a high performance cluster...TODO (work with Hayden, Ben on swarm and batch scripts)
 
@@ -123,4 +123,4 @@ From step 14, if there are no errors, you are ready to run the main pipeline. Se
 
   ![](images/console_stop.png)
 
-  - Change the `n_workers` object to 2. If `n_workers` is already set to 2, then please run the WAVES repository on a computer system with better specifications, or reach out to the WAVES team for further discussion.
+  - Change the `n_workers` object to 2. If `n_workers` is already set to 2, then please run the Youth-WAVES repository on a computer system with better specifications, or reach out to the Young WAVES team for further discussion.

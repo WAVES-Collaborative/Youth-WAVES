@@ -163,8 +163,8 @@ Notes:
 
 - - CP
   - 101
-  - 21
-  - 23.4
+  - 8
+  - 16.1
   - F
   - AG3X
   - 30
@@ -173,8 +173,8 @@ Notes:
 
 - - CP
   - 102
-  - 24
-  - 25.2
+  - 10
+  - 17.0
   - F
   - AG3X
   - 30
@@ -183,8 +183,8 @@ Notes:
 
 - - CP
   - 107
-  - 22
-  - 22.5
+  - 12
+  - 18.2
   - M
   - AG3X
   - 30
@@ -193,8 +193,8 @@ Notes:
 
 - - CP
   - 111
-  - 34
-  - 27.1
+  - 14
+  - 19.6
   - M
   - AG3X
   - 30
@@ -203,8 +203,8 @@ Notes:
 
 - - CP
   - 112
-  - 19
-  - 20.3
+  - 16
+  - 21.0
   - F
   - AG3X
   - 30
@@ -224,7 +224,9 @@ Notes:
 
 <!-- - The data provided to the team should be “clean” with all rows removed for observations that were non-codable/missing. -->
 
-- intensity3_do and intensity4_do are MET-based classifications and should be internally consistent:
+- Intensity is based on youth METs: energy expenditure divided by the participant's own resting energy expenditure, predicted from age, sex, height and body mass with the Schofield equation. Do not use adult METs (multiples of 3.5 ml/kg/min). See [Trost et al., 2022](https://doi.org/10.3389/fdgth.2022.884307).
+
+- intensity3_do and intensity4_do are based on youth METs and should be internally consistent:
 
   - “mvpa” in intensity3_do corresponds to “moderate” or “vigorous” in intensity4_do.
 
@@ -351,33 +353,33 @@ Notes:
   - Driving a personal motor vehicle or as a passenger in any land-based motor vehicle
  
 - - []{rowspan=3} **intensity3_do**
-  - []{rowspan=3} 3-level intensity classification based on METs
+  - []{rowspan=3} 3-level intensity classification based on youth METs
   - []{rowspan=3} character (ordinal)
   - sedentary
   - sedentary posture with low energy expenditure
   - []{rowspan=3} allowed
 
 - - light
-  - non sedentary posture 1.50 - 2.99 METS
+  - non sedentary posture 1.50 - 2.99 youth METs
 
 - - mvpa
-  - 3.00+ METS
+  - 3.00+ youth METs
   
 - - []{rowspan=4} **intensity4_do**
-  - []{rowspan=4} 4-level intensity classification based on METs
+  - []{rowspan=4} 4-level intensity classification based on youth METs
   - []{rowspan=4} character (ordinal)
   - sedentary
   - sedentary posture with low energy expenditure
   - []{rowspan=4} allowed
 
 - - light
-  - non sedentary posture 1.50 - 2.99 METS
+  - non sedentary posture 1.50 - 2.99 youth METs
 
 - - moderate
-  - 3.00 -  5.99 METS
+  - 3.00 - 5.99 youth METs
   
 - - vigorous
-  - 6.00+ METS
+  - 6.00+ youth METs
   
 - - **steps_do**
   - Number of steps recorded during the 1-second epoch
@@ -483,7 +485,9 @@ Notes:
 
 <!-- - The data provided to the team should be “clean” with all rows removed for observations that were non-codable/missing. -->
 
-- intensity3_do and intensity4_do are MET-based classifications and should be internally consistent:
+- Intensity is based on youth METs: energy expenditure divided by the participant's own resting energy expenditure, predicted from age, sex, height and body mass with the Schofield equation. Do not use adult METs (multiples of 3.5 ml/kg/min). See [Trost et al., 2022](https://doi.org/10.3389/fdgth.2022.884307).
+
+- intensity3_do and intensity4_do are based on youth METs and should be internally consistent:
 
   - “mvpa” in intensity3_do corresponds to “moderate” or “vigorous” in intensity4_do.
 
@@ -607,33 +611,33 @@ Notes:
   - Driving a personal motor vehicle or as a passenger in any land-based motor vehicle
  
 - - []{rowspan=3} **intensity3_do**
-  - []{rowspan=3} 3-level intensity classification based on METs
+  - []{rowspan=3} 3-level intensity classification based on youth METs
   - []{rowspan=3} character (ordinal)
   - sedentary
   - sedentary posture with low energy expenditure
   - []{rowspan=3} allowed
 
 - - light
-  - non sedentary posture 1.50 - 2.99 METS
+  - non sedentary posture 1.50 - 2.99 youth METs
 
 - - mvpa
-  - 3.00+ METS
+  - 3.00+ youth METs
   
 - - []{rowspan=4} **intensity4_do**
-  - []{rowspan=4} 4-level intensity classification based on METs
+  - []{rowspan=4} 4-level intensity classification based on youth METs
   - []{rowspan=4} character (ordinal)
   - sedentary
   - sedentary posture with low energy expenditure
   - []{rowspan=4} allowed
 
 - - light
-  - non sedentary posture 1.50 - 2.99 METS
+  - non sedentary posture 1.50 - 2.99 youth METs
 
 - - moderate
-  - 3.00 -  5.99 METS
+  - 3.00 - 5.99 youth METs
   
 - - vigorous
-  - 6.00+ METS
+  - 6.00+ youth METs
   
 - - **steps_do**
   - Number of steps recorded during the 1-second epoch

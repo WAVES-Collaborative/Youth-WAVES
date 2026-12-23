@@ -527,7 +527,6 @@ summarize_metrics_config <- function(df_pipe) {
     select(id, starts_with("intensity3")) |>
     rename_with(.cols = !id,
                 .fn = ~sub(x = .x, pattern = "intensity3_", replacement = "")) |>
-    select(id, !starts_with("bakrania")) |>
     summarise(across(
       .cols = everything(),
       .fns = ~sum(.x == "mvpa", na.rm = TRUE) / 60
@@ -594,64 +593,13 @@ summarize_metrics_config <- function(df_pipe) {
       label = "Actinet", columns = ends_with("actinet")
     ) |>
     tab_spanner(
-      label = "Bakrania (ENMO Avg)", columns = ends_with("bakrania.enmo.average")
-    ) |>
-    tab_spanner(
-      label = "Bakrania (ENMO Simp)", columns = ends_with("bakrania.enmo.simple")
-    ) |>
-    tab_spanner(
-      label = "Bakrania (MAD Avg)", columns = ends_with("bakrania.mad.average")
-    ) |>
-    tab_spanner(
-      label = "Bakrania (MAD Simp)", columns = ends_with("bakrania.mad.simple")
-    ) |>
-    tab_spanner(
-      label = "Ellis", columns = ends_with("ellis")
-    ) |>
-    tab_spanner(
-      label = "Esliger", columns = ends_with("esliger")
-    ) |>
-    tab_spanner(
-      label = "Fraysee", columns = ends_with("fraysee")
-    ) |>
-    tab_spanner(
       label = "Hildebrand", columns = ends_with("hildebrand")
-    ) |>
-    tab_spanner(
-      label = "GGIR Default", columns = ends_with("ggir")
-    ) |>
-    tab_spanner(
-      label = "Mielke", columns = ends_with("mielke")
-    ) |>
-    tab_spanner(
-      label = "Montoye (DT)", columns = ends_with("montoye.dt")
-    ) |>
-    tab_spanner(
-      label = "Montoye (NN)", columns = ends_with("montoye.nn")
-    ) |>
-    tab_spanner(
-      label = "Montoye (RF)", columns = ends_with("montoye.rf")
-    ) |>
-    tab_spanner(
-      label = "Montoye (SVM)", columns = ends_with("montoye.svm")
     ) |>
     tab_spanner(
       label = "Trost", columns = ends_with("trost")
     ) |>
     tab_spanner(
       label = "Walmsley", columns = ends_with("walmsley")
-    ) |>
-    tab_spanner(
-      label = "White (ENMO Linear)", columns = ends_with("white.enmo.lin")
-    ) |>
-    tab_spanner(
-      label = "White (ENMO Poly)", columns = ends_with("white.enmo.pol")
-    ) |>
-    tab_spanner(
-      label = "White (HPFVM Linear)", columns = ends_with("white.hpfvm.lin")
-    ) |>
-    tab_spanner(
-      label = "White (HPFVM Poly)", columns = ends_with("white.hpfvm.pol")
     )
 
   for (i in seq_len(nrow(df_equal_sed))) {
@@ -719,52 +667,13 @@ summarize_metrics_config <- function(df_pipe) {
       label = "Actinet", columns = ends_with("actinet")
     ) |>
     tab_spanner(
-      label = "Ellis", columns = ends_with("ellis")
-    ) |>
-    tab_spanner(
-      label = "Esliger", columns = ends_with("esliger")
-    ) |>
-    tab_spanner(
-      label = "Fraysee", columns = ends_with("fraysee")
-    ) |>
-    tab_spanner(
       label = "Hildebrand", columns = ends_with("hildebrand")
-    ) |>
-    tab_spanner(
-      label = "GGIR Default", columns = ends_with("ggir")
-    ) |>
-    tab_spanner(
-      label = "Mielke", columns = ends_with("mielke")
-    ) |>
-    tab_spanner(
-      label = "Montoye (DT)", columns = ends_with("montoye.dt")
-    ) |>
-    tab_spanner(
-      label = "Montoye (NN)", columns = ends_with("montoye.nn")
-    ) |>
-    tab_spanner(
-      label = "Montoye (RF)", columns = ends_with("montoye.rf")
-    ) |>
-    tab_spanner(
-      label = "Montoye (SVM)", columns = ends_with("montoye.svm")
     ) |>
     tab_spanner(
       label = "Trost", columns = ends_with("trost")
     ) |>
     tab_spanner(
       label = "Walmsley", columns = ends_with("walmsley")
-    ) |>
-    tab_spanner(
-      label = "White (ENMO Linear)", columns = ends_with("white.enmo.lin")
-    ) |>
-    tab_spanner(
-      label = "White (ENMO Poly)", columns = ends_with("white.enmo.pol")
-    ) |>
-    tab_spanner(
-      label = "White (HPFVM Linear)", columns = ends_with("white.hpfvm.lin")
-    ) |>
-    tab_spanner(
-      label = "White (HPFVM Poly)", columns = ends_with("white.hpfvm.pol")
     )
 
   for (i in seq_len(nrow(df_equal_mvpa))) {
@@ -918,7 +827,6 @@ summarize_metrics_config <- function(df_pipe) {
     select(starts_with("intensity3")) |>
     rename_with(.cols = everything(),
                 .fn = ~sub(x = .x, pattern = "intensity3_", replacement = "")) |>
-    select(!starts_with("bakrania")) |>
     mutate(across(
       .cols = everything(),
       .fns =
@@ -982,50 +890,16 @@ summarize_metrics_config <- function(df_pipe) {
     ) |>
     cols_label(
       "actinet" = "Actinet",
-      "bakrania.enmo.average" = "Bakrania (ENMO Avg)",
-      "bakrania.enmo.simple" = "Bakrania (ENMO Simp)",
-      "bakrania.mad.average" = "Bakrania (MAD Avg)",
-      "bakrania.mad.simple" = "Bakrania (MAD Simp)",
-      "ellis" = "Ellis",
-      "esliger" = "Esliger",
-      "fraysee" = "Fraysee",
       "hildebrand" = "Hildebrand",
-      "ggir" = "GGIR Default",
-      "mielke" = "Mielke",
-      "montoye.dt" = "Montoye (DT)",
-      "montoye.nn" = "Montoye (NN)",
-      "montoye.rf" = "Montoye (RF)",
-      "montoye.svm" = "Montoye (SVM)",
       "trost" = "Trost",
-      "walmsley" = "Walmsley",
-      "white.enmo.lin" = "White (ENMO Linear)",
-      "white.enmo.pol" = "White (ENMO Poly)",
-      "white.hpfvm.lin" = "White (HPFVM Linear)",
-      "white.hpfvm.pol" = "White (HPFVM Poly)"
+      "walmsley" = "Walmsley"
     )
   tbl_agr_sed$`_data`$method <- case_match(
     tbl_agr_sed$`_data`$method,
     "actinet" ~ "Actinet",
-    "bakrania.enmo.average" ~ "Bakrania (ENMO Avg)",
-    "bakrania.enmo.simple" ~ "Bakrania (ENMO Simp)",
-    "bakrania.mad.average" ~ "Bakrania (MAD Avg)",
-    "bakrania.mad.simple" ~ "Bakrania (MAD Simp)",
-    "ellis" ~ "Ellis",
-    "esliger" ~ "Esliger",
-    "fraysee" ~ "Fraysee",
     "hildebrand" ~ "Hildebrand",
-    "ggir" ~ "GGIR Default",
-    "mielke" ~ "Mielke",
-    "montoye.dt" ~ "Montoye (DT)",
-    "montoye.nn" ~ "Montoye (NN)",
-    "montoye.rf" ~ "Montoye (RF)",
-    "montoye.svm" ~ "Montoye (SVM)",
     "trost" ~ "Trost",
-    "walmsley" ~ "Walmsley",
-    "white.enmo.lin" ~ "White (ENMO Linear)",
-    "white.enmo.pol" ~ "White (ENMO Poly)",
-    "white.hpfvm.lin" ~ "White (HPFVM Linear)",
-    "white.hpfvm.pol" ~ "White (HPFVM Poly)"
+    "walmsley" ~ "Walmsley"
   )
 
   ## mvpa ----
@@ -1036,42 +910,16 @@ summarize_metrics_config <- function(df_pipe) {
   ) |>
     cols_label(
       "actinet" = "Actinet",
-      "ellis" = "Ellis",
-      "esliger" = "Esliger",
-      "fraysee" = "Fraysee",
       "hildebrand" = "Hildebrand",
-      "ggir" = "GGIR Default",
-      "mielke" = "Mielke",
-      "montoye.dt" = "Montoye (DT)",
-      "montoye.nn" = "Montoye (NN)",
-      "montoye.rf" = "Montoye (RF)",
-      "montoye.svm" = "Montoye (SVM)",
       "trost" = "Trost",
-      "walmsley" = "Walmsley",
-      "white.enmo.lin" = "White (ENMO Linear)",
-      "white.enmo.pol" = "White (ENMO Poly)",
-      "white.hpfvm.lin" = "White (HPFVM Linear)",
-      "white.hpfvm.pol" = "White (HPFVM Poly)"
+      "walmsley" = "Walmsley"
     )
   tbl_agr_mvpa$`_data`$method <- case_match(
     tbl_agr_mvpa$`_data`$method,
     "actinet" ~ "Actinet",
-    "ellis" ~ "Ellis",
-    "esliger" ~ "Esliger",
-    "fraysee" ~ "Fraysee",
     "hildebrand" ~ "Hildebrand",
-    "ggir" ~ "GGIR Default",
-    "mielke" ~ "Mielke",
-    "montoye.dt" ~ "Montoye (DT)",
-    "montoye.nn" ~ "Montoye (NN)",
-    "montoye.rf" ~ "Montoye (RF)",
-    "montoye.svm" ~ "Montoye (SVM)",
     "trost" ~ "Trost",
-    "walmsley" ~ "Walmsley",
-    "white.enmo.lin" ~ "White (ENMO Linear)",
-    "white.enmo.pol" ~ "White (ENMO Poly)",
-    "white.hpfvm.lin" ~ "White (HPFVM Linear)",
-    "white.hpfvm.pol" ~ "White (HPFVM Poly)"
+    "walmsley" ~ "Walmsley"
   )
   ## step ----
   tbl_agr_step <- make_table_agr.cor(
@@ -1357,15 +1205,13 @@ format_summary <- function(lst,
       },
       "typst" = {
         le_metric <- case_when(
-          "Bakrania (ENMO Avg)" %in% names(le_df) ~ "sed",
-          "Stepcount" %in% names(le_df)           ~ "step",
-          .default                                = "mvpa"
+          "Stepcount" %in% names(le_df) ~ "step",
+          .default                      = "intensity"
         )
         le_font_size <- switch(
           le_metric,
-          "sed" = "small",
           "step" = "small",
-          "mvpa" = "medium"
+          "intensity" = "medium"
         )
         lst_split <- split_in_seq(le_df$ID,
                                   size = 10)
@@ -1452,7 +1298,6 @@ summarize_metrics_main <- function(vct_anchor,
       select(id, date, starts_with("intensity3")) |>
       rename_with(.cols = !id,
                   .fn = ~sub(x = .x, pattern = "intensity3_", replacement = "")) |>
-      select(id, !starts_with("bakrania")) |>
       metrics_summarizer(le_metric = "mvpa",
                          le_anchor = le_anchor)
     lst_step[[i]] <-
@@ -1480,30 +1325,11 @@ summarize_metrics_main <- function(vct_anchor,
   vct_label_mvpa <- c(
     vct_label_ref,
     "actinet"               = "Actinet",
-    "ellis"                 = "Ellis",
-    "esliger"               = "Esliger",
-    "fraysee"               = "Fraysee",
     "hildebrand"            = "Hildebrand",
-    "ggir"                  = "GGIR Default",
-    "mielke"                = "Mielke",
-    "montoye.dt"            = "Montoye (DT)",
-    "montoye.nn"            = "Montoye (NN)",
-    "montoye.rf"            = "Montoye (RF)",
-    "montoye.svm"           = "Montoye (SVM)",
     "trost"                 = "Trost",
-    "walmsley"              = "Walmsley",
-    "white.enmo.lin"        = "White (ENMO Linear)",
-    "white.enmo.pol"        = "White (ENMO Poly)",
-    "white.hpfvm.lin"       = "White (HPFVM Linear)",
-    "white.hpfvm.pol"       = "White (HPFVM Poly)"
+    "walmsley"              = "Walmsley"
   )
-  vct_label_tot_int3 <- vct_label_sed <- c(
-    vct_label_mvpa,
-    "bakrania.enmo.average" = "Bakrania (ENMO Avg)",
-    "bakrania.enmo.simple"  = "Bakrania (ENMO Simp)",
-    "bakrania.mad.average"  = "Bakrania (MAD Avg)",
-    "bakrania.mad.simple"   = "Bakrania (MAD Simp)"
-  )
+  vct_label_tot_int3 <- vct_label_sed <- vct_label_mvpa
   vct_label_tot_step <- vct_label_step <- c(
     vct_label_ref,
     "oak.1.0"            = "Oak 1.0",

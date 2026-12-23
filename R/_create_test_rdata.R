@@ -38,7 +38,6 @@ df_test_mvpa <-
   select(id, starts_with("intensity3")) |>
   rename_with(.cols = !id,
               .fn = ~sub(x = .x, pattern = "intensity3_", replacement = "")) |>
-  select(id, !starts_with("bakrania")) |>
   summarise(across(
     .cols = everything(),
     .fns = ~sum(.x == "mvpa", na.rm = TRUE) / 60
@@ -104,7 +103,6 @@ df_test_agr <-
   select(starts_with("intensity3")) |>
   rename_with(.cols = everything(),
               .fn = ~sub(x = .x, pattern = "intensity3_", replacement = "")) |>
-  select(!starts_with("bakrania")) |>
   mutate(across(
     .cols = everything(),
     .fns =

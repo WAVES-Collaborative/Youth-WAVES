@@ -16,6 +16,8 @@ knitr::opts_chunk$set(
 )
 ```
 
+> **Note:** This document is carried over from the adult WAVES project and has not yet been reviewed for Young WAVES.
+
 This document provides all contributors to WAVES research activities with transparent definitions and procedures regarding standards for authorship for WAVES related publications. While the authorship guidelines are written with reference to the context of works submitted to peer-reviewed journals, the guidelines are intended to cover all works, including conference abstracts and proceedings and Knowledge Mobilization outputs.
 
 ## Contact co-leads

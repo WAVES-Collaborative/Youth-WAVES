@@ -14,6 +14,10 @@ vignette: >
 editor: source
 ---
 
+::: {.callout-note}
+This document is carried over from the adult WAVES project and has not yet been reviewed for Young WAVES.
+:::
+
 **Purpose**: Describe the variables for meta data and ground truth format for studies contributing data to the WAVES analysis. Designed to align with analysis plan below.
 
 Of note, the expectation is for WAVES studies to map their existing labeled data to this codebook, or process their reference data following instructions listed here, where possible. The expectation is not to relabel data for this analysis. In the excel appendix, studies should provide their labels, operational definitions and mappings.
@@ -679,7 +683,7 @@ The following instructions are to create the EventsEx and 1-second epoch exports
 
     a.  At the time of writing (March 20, 2026), this would be PALbatch v8.11.1.63
 
-2.  Within the main window, select your desired input/output folders. Ideally, the output folder should be in the same drive as where you download the WAVES repository.
+2.  Within the main window, select your desired input/output folders. Ideally, the output folder should be in the same drive as where you download the Youth-WAVES repository.
 
 ![](images/ref-ap-folders.png)
 

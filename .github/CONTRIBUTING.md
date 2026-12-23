@@ -138,5 +138,5 @@ WAVES publications follows the Young WAVES authorship guidelines.
 ## Code of Conduct
 
 Please note that the Youth-WAVES project is released with a [Contributor
-Code of Conduct](../CODE_OF_CONDUCT.md). By contributing to this project
+Code of Conduct](https://github.com/WAVES-Collaborative/Youth-WAVES/blob/main/CODE_OF_CONDUCT.md). By contributing to this project
 you agree to abide by its terms.

@@ -1,14 +1,6 @@
 merge_wrangler <- function(df) {
   df |>
     mutate(
-      across(
-        .cols = starts_with("intensity_montoye"),
-        .fns = ~factor(
-          .x,
-          levels = c("SED", "LPA", "MPA", "VPA"),
-          labels = c("sedentary", "light", "mvpa", "mvpa")
-        )
-      ),
       intensity_trost = factor(
         class_trost,
         levels = c("1",
@@ -27,25 +19,6 @@ merge_wrangler <- function(df) {
                    "mvpa",      #   mpa
                    "sleep",     # 6 JM is assuming this
                    "nonwear")   # 7 JM is assuming this
-      ),
-      intensity_ellis = factor(
-        class_ellis,
-        levels = c("Sedentary",
-                   "Vehicle",
-                   "StandingMoving",
-                   "StandingStill",
-                   "Walking",
-                   "Biking",
-                   "6",
-                   "7"),
-        labels = c("sedentary",
-                   "sedentary",
-                   "light",
-                   "light",
-                   "light",
-                   "mvpa",
-                   "sleep",
-                   "nonwear")
       )
     ) |>
     rename_with(
@@ -92,35 +65,16 @@ left_join_if <- function(df, fpa, completed, transform = identity) {
       "cut" = {
         df |>
           mutate(
-            intensity_bakrania.enmo.simple  = NA_character_,
-            intensity_bakrania.enmo.average = NA_character_,
-            intensity_hildebrand            = NA_character_,
-            intensity_ggir                  = NA_character_,
-            intensity_mielke                = NA_character_,
-            intensity_white.enmo.lin        = NA_character_,
-            intensity_white.enmo.pol        = NA_character_,
-            intensity_esliger               = NA_character_,
-            intensity_fraysee               = NA_character_,
-            intensity_white.hpfvm.lin       = NA_character_,
-            intensity_white.hpfvm.pol       = NA_character_,
-            intensity_bakrania.mad.simple   = NA_character_,
-            intensity_bakrania.mad.average  = NA_character_,
-            across(
-              .cols = intensity_bakrania.enmo.simple:intensity_bakrania.mad.average,
-              .fns = ~factor(.x,
-                             levels = c("sedentary", "light", "mvpa", "VPA"))
+            intensity_hildebrand = factor(
+              NA_character_,
+              levels = c("sedentary", "light", "mvpa", "VPA")
             )
           )
       },
       "raw" = {
         df |>
           mutate(
-            intensity_montoye.rf     = NA_character_,
-            intensity_montoye.nn     = NA_character_,
-            intensity_montoye.dt     = NA_character_,
-            intensity_montoye.svm    = NA_character_,
             class_trost              = NA_character_,
-            class_ellis              = NA_character_,
             steps_oak.1.0            = NA_real_,
             steps_sdt                = NA_integer_,
             steps_trost              = NA_integer_,

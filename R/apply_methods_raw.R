@@ -397,9 +397,6 @@ apply_methods_raw <- function(fpa_read,
   nrow_data <-
     dim(mtx_data)[1]
 
-  # Montoye
-  load(file.path(dir_models, "montoye2018.RData"))
-
   # Oak 1.0
   # The oak algorithm uses frequency components from a continuous wavelet transformation
   # using the synchrosqueezing method. This method is implemented in Python through
@@ -455,12 +452,7 @@ apply_methods_raw <- function(fpa_read,
       # seq.POSIXt creates a vector of POSIXct with an internal type of "integer".
       as.numeric() |>
       as.POSIXct(tz = "UTC"),
-    intensity_montoye.rf  = NA_character_,
-    intensity_montoye.nn  = NA_character_,
-    intensity_montoye.dt  = NA_character_,
-    intensity_montoye.svm = NA_character_,
     class_trost = NA_character_,
-    class_ellis = NA_character_,
     steps_oak.1.0            = NA,
     steps_sdt                = NA_integer_,
     steps_trost              = NA_integer_,
@@ -495,77 +487,6 @@ apply_methods_raw <- function(fpa_read,
 
     ind_chunk <-
       chunk_begin:chunk_end
-
-    ### Intensity: Montoye 2018 ----
-    message("Montoye...", appendLF = FALSE)
-    df_montoye <-
-      as.data.frame(mtx_data[ind_chunk, ])
-    names(df_montoye) <-
-      names(df_montoye) |>
-      toupper()
-
-    # Window size is 30 seconds.
-    n_window <- ceiling(
-      nrow(df_montoye) / (I$sf * 30)
-    )
-    ind_montoye <- which(
-      df_all$datetime %in% seq.POSIXt(
-        from = chunk_start_dttm,
-        by   = "30 secs",
-        length.out = n_window
-      )
-    )
-    df_montoye$window <- rep(
-      seq_len(n_window),
-      each       = I$sf * 30,
-      length.out = nrow(df_montoye)
-    )
-    df_features <-
-      df_montoye |>
-      dplyr::summarise(
-        dplyr::across(
-          .cols = everything(),
-          .fns = list(
-            Mean   = mean,
-            StdDev = sd,
-            Min    = min,
-            Max    = max,
-            # For some reason all the percentile features need to start with "X".
-            `X10th` = ~quantile(.x, probs = 0.10),
-            `X25th` = ~quantile(.x, probs = 0.25),
-            `X50th` = ~quantile(.x, probs = 0.50),
-            `X75th` = ~quantile(.x, probs = 0.75),
-            `X90th` = ~quantile(.x, probs = 0.90)
-          ),
-          .names = "{.fn}{.col}"
-        ),
-        .by = window
-      )
-    df_all[ind_montoye, c("intensity_montoye.rf",
-                          "intensity_montoye.nn",
-                          "intensity_montoye.dt",
-                          "intensity_montoye.svm")] <-
-      tibble(
-        intensity_montoye.rf = predict(
-          bsu_random_forest,
-          newdata = df_features
-        ),
-        intensity_montoye.nn = predict(
-          bsu_neural_network,
-          newdata = df_features,
-          type    = "class"
-        ),
-        intensity_montoye.dt = predict(
-          bsu_decision_tree,
-          newdata = df_features
-        ),
-        intensity_montoye.svm = predict(
-          bsu_support_vector_machine,
-          newdata = df_features,
-          type    = "response"
-        )
-      )
-    gc()
 
     ### Steps: SDT ----
     message("SDT...", appendLF = FALSE)
@@ -670,15 +591,6 @@ apply_methods_raw <- function(fpa_read,
     chunk_n,
     chunk_start_dttm,
     chunk_start_sec,
-    # montoye
-    ind_montoye,
-    df_montoye,
-    n_window,
-    df_features,
-    bsu_random_forest,
-    bsu_neural_network,
-    bsu_decision_tree,
-    bsu_support_vector_machine,
     # SDT
     ind_steps,
     # Verisense
@@ -708,26 +620,6 @@ apply_methods_raw <- function(fpa_read,
   df_all$class_trost[ind_trost] <-
     df_trost$class
   rm(df_trost, ind_trost)
-  gc()
-
-  ## Class: Ellis ----
-  df_ellis <- ellis2016.wrist(
-    raw        = mtx_data,
-    Fs         = I$sf,
-    ID         = fnm_sans_ext,
-    dir_models = dir_models, # mypath,
-    win        = 60,
-    Classifier = "Ellis Wrist RF",
-    sleep      = TRUE,
-    start.time = lst_start_tz$start_secs
-  )
-  ind_ellis <- which(
-    df_all$datetime %in%
-      ymd_hms(paste(df_ellis$date, df_ellis$time), tz = "UTC")
-  )
-  df_all$class_ellis[ind_ellis] <-
-    df_ellis$class
-  rm(df_ellis, ind_ellis)
   gc()
 
   # Return ----
